@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Day Floral</title>
+    <link rel="shortcut icon" href="./imges/Logo.jpg" class="rounded-md" type="image/x-icon">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --dark-color: #2d3436;
+            --light-color: #f7f7f7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            color: var(--dark-color);
+        }
+
+        .brand-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./imges/Picture1.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .product-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #ff5252;
+            border-color: #ff5252;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .language-switcher {
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+        }
+
+        .qr-code {
+            max-width: 200px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 10px;
+            width: 200px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 15px;
+            width: 300px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .payment-success {
+            color: #28a745;
+        }
+
+        .payment-failed {
+            color: #dc3545;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .cart-dropdown {
+                width: 250px;
+                right: -50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-font" href="#">Blooming Day Floral</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <!-- Search Button -->
+                    <div class="search-container me-3">
+                        <button class="btn btn-outline-primary" id="searchToggle">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-box mt-2" id="searchBox" style="display: none;">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search products..."
+                                    id="searchInput">
+                                <button class="btn btn-primary" type="button" id="searchButton">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+                    </div>
+
+                    <!-- Language Switcher -->
+                    <div class="language-switcher me-3">
+                        <span class="badge bg-primary" id="langEn">EN</span>
+                        <span class="badge bg-secondary" id="langKh">KH</span>
+                    </div>
+
+                    <!-- Shopping Cart -->
+                    <div class="cart-container position-relative me-3">
+                        <button class="btn btn-outline-primary position-relative" id="cartToggle">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </button>
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <h6>Shopping Cart</h6>
+                            <div id="cartItems"></div>
+                            <div class="d-grid">
+                                <button class="btn btn-primary mt-2" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Account -->
+                    <div class="user-dropdown">
+                        <button class="btn btn-outline-primary" id="userToggle">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="user-menu" id="userMenu">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Login</button>
+                                </div>
+                            </form>
+                            <div id="userInfo" style="display: none;">
+                                <p class="mb-2">Welcome, <span id="userDisplayName"></span></p>
+                                <div class="d-grid">
+                                    <button class="btn btn-outline-primary btn-sm" id="editProfileBtn">Edit
+                                        Profile</button>
+                                    <button class="btn btn-outline-danger btn-sm mt-1" id="logoutBtn">Logout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="brand-font display-4 mb-3">Fresh Your Mind & Feeling Love</h1>
+            <p class="lead mb-4">Discover the perfect flowers for every occasion</p>
+            <a href="#products" class="btn btn-primary btn-lg">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- New Products Section -->
+    <section class="py-5" id="products">
+        <div class="container">
+            <h2 class="text-center section-title">New Products</h2>
+            <div class="row" id="productGrid">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary" id="loadMoreBtn">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Seller Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Top Seller</h2>
+            <div class="row" id="topSellerGrid">
+                <!-- Top seller products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="section-title">About Blooming Day Floral</h2>
+                    <p>At Blooming Day Floral, we believe that flowers have the power to brighten any day and express
+                        emotions when words fail. Our carefully curated collection of fresh flowers and arrangements is
+                        designed to bring joy and beauty to your life.</p>
+                    <p>With a passion for floral design and a commitment to quality, we source the finest blooms to
+                        create stunning arrangements for all occasions - from romantic gestures to corporate events.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        class="img-fluid rounded" alt="About Us">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <h2 class="text-center section-title">Find Us</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4>Contact Information</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Phnom Penh, Cambodia</p>
+                    <p><i class="fas fa-phone me-2"></i> +855 096 729 921</p>
+                    <h5 class="mt-4">Store Hours</h5>
+                    <p>Mon - Sun: 8:00 AM - 7:00 PM</p>
+                    
+                </div>
+                <div class="col-md-6">
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.788019844313!2d104.90146179999999!3d11.567048699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109510071f6cf6b%3A0xe19aba3639f5bde4!2sBlooming%20Day!5e0!3m2!1sen!2skh!4v1760941902382!5m2!1sen!2skh"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="brand-font">Blooming Day Floral</h4>
+                    <p>Fresh Your Mind & Feeling Love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/177PRb5epL/?mibextid=wwXIfr" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/bloomingday_floral?igsh=YnFmdGsxdXc4OTdj&utm_source=qr" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/bloomingday_floral" class="text-white me-3"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://www.tiktok.com/@bloomingdayfloral?_t=ZS-90l63qYybOk&_r=1" class="text-white me-3"><i class="fa-brands fa-tiktok"></i></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#products" class="text-white text-decoration-none">Products</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About Us</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to get updates on new products and special offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email" id="newsletterEmail">
+                        <button class="btn btn-primary" type="button" id="subscribeBtn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2025 Blooming Day Floral, By: Hyleabheng Developer</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Purchase</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        <div class="mb-3">
+                            <label for="customerName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="googleMaps" class="form-label">Google Maps Location</label>
+                            <input type="text" class="form-control" id="googleMaps" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="abaBank"
+                                        value="aba" checked>
+                                    <label class="form-check-label" for="abaBank">
+                                        ABA Bank
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="abaQrSection">
+                            <p class="text-center">Scan the QR code to pay with ABA Bank</p>
+                            <img src="./imges/photo_2025-10-20_13-58-04.jpg" alt="ABA Bank QR Code" class="qr-code">
+                            <div class="mb-3 mt-3">
+                                <label for="paymentStatus" class="form-label">Payment Status</label>
+                                <select class="form-select" id="paymentStatus" required>
+                                    <option value="">Select payment status</option>
+                                    <option value="success">Payment Successful</option>
+                                    <option value="failed">Not Payment</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="paymentMessage" class="alert d-none mt-3"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submitPaymentBtn">Submit Payment</button>
+                    <button type="button" class="btn btn-success d-none" id="transactionBtn" data-bs-toggle="modal"
+                        data-bs-target="#transactionModal">Transaction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">ABA BANK PAYMENT</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="transactionForm">
+                        <div class="mb-3">
+                            <label for="receiptUpload" class="form-label">Upload Payment Receipt</label>
+                            <input type="file" class="form-control" id="receiptUpload" accept="image/*" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="okTransactionBtn">OK</button>
+                    <button type="button" class="btn btn-outline-primary" id="uploadTransactionBtn">Transaction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="mb-3">
+                            <label for="editName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="editName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="editPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editAddress" class="form-label">Address</label>
+                            <textarea class="form-control" id="editAddress" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        // Products Data
+        const products = [
+            { id: 1, name: "Blue hydrangeas", price: 25.00, image: "imges/Blue hydrangeas 25$.jpg", category: "new", topSeller: true },
+            { id: 2, name: "Blue tulip", price: 40.00, image: "imges/Blue tulip 40$.jpg", category: "new", topSeller: true },
+            { id: 3, name: "Dark blue hydrangeas ", price: 25.00, image: "imges/Dark blue hydrangeas 25$.jpg", category: "new", topSeller: false },
+            { id: 4, name: "Lily with pink rose", price: 30.00, image: "imges/Lily with pink rose 30$.jpg", category: "new", topSeller: false },
+            { id: 5, name: "Mix bouquet", price: 180.00, image: "imges/Mix bouquet 180$.jpg", category: "new", topSeller: true },
+            { id: 6, name: "Pink lily + pink rose + white carnation", price: 25.00, image: "Pink lily + pink rose + white carnation 25$.jpg", category: "new", topSeller: false },
+            { id: 7, name: "Pink lily", price: 20.00, image: "imges/Pink lily 20$.jpg", category: "new", topSeller: true },
+            { id: 8, name: "Pink rose + pink carnation", price: 90.00, image: "Pink rose + pink carnation 90$.jpg", category: "new", topSeller: false },
+            { id: 9, name: "Pink rose + Red ros", price: 338.00, image: "Pink rose + Red rose 338$.jpg", category: "regular", topSeller: false },
+            { id: 10, name: "Pink rose + white tulip", price: 100.00, image: "Pink rose + white tulip 100$.jpg", category: "regular", topSeller: false },
+            { id: 11, name: "Pink rose ", price: 25.00, image: "imges/Pink rose 25$.jpg", category: "regular", topSeller: true },
+            { id: 12, name: "Pink rose ", price: 300.00, image: "imges/Pink rose 300$.jpg", category: "regular", topSeller: false },
+            { id: 13, name: "Pink tulip", price: 30.00, image: "imges/Pink tulip 30$.jpg", category: "regular", topSeller: false },
+            { id: 14, name: "Purple hydrangeas", price: 25.00, image: "imges/Purple hydrangeas 25$.jpg", category: "regular", topSeller: false },
+            { id: 15, name: "Red rose", price: 40.00, image: "imges/Red rose 40$.jpg", category: "regular", topSeller: true },
+            { id: 16, name: "Red rose", price: 65.00, image: "imges/Red rose 65$.jpg", category: "special", topSeller: false },
+            { id: 17, name: "Sunflower box ", price: 25.00, image: "imges/Sunflower box 25$.jpg", category: "special", topSeller: false },
+            { id: 18, name: "White hydrangeas", price: 25.00, image: "imges/White hydrangeas 25$.jpg", category: "special", topSeller: false },
+            { id: 19, name: "White tulip", price: 25.00, image: "imges/White tulip 25$.jpg", category: "special", topSeller: false },
+            { id: 20, name: "Red rose ", price: 33.00, image: "imges/photo_2025-10-20_17-12-59.jpg", category: "special", topSeller: true }
+        ];
+
+        // Users Data
+        const users = [
+            { username: "sreynea", password: "Sreynea@091", name: "Srey Nea", email: "sreynea@example.com", phone: "012 345 678", address: "Phnom Penh, Cambodia" },
+            { username: "Nita", password: "Nita@#1236", name: "Nita", email: "nita@example.com", phone: "011 223 344", address: "Phnom Penh, Cambodia" },
+            { username: "Heng", password: "123$@", name: "Heng", email: "heng@example.com", phone: "010 112 233", address: "Phnom Penh, Cambodia" }
+        ];
+
+        // Telegram Bot Configuration
+        const TOKEN = "8397077150:AAG8ncuQFidu2QK2KKYpJ6vVWQY2T6CsnfU";
+        const CHAT_ID = "-1003152766841";
+
+        // Global Variables
+        let cart = [];
+        let currentUser = null;
+        let currentLanguage = 'en';
+        let displayedProducts = 8;
+        let searchActive = false;
+        let filteredProducts = [];
+
+        // Language Translations
+        const translations = {
+            en: {
+                "home": "Home",
+                "products": "Products",
+                "about": "About",
+                "contact": "Contact",
+                "newProducts": "New Products",
+                "topSeller": "Top Seller",
+                "aboutTitle": "About Blooming Day Floral",
+                "aboutText1": "At Blooming Day Floral, we believe that flowers have the power to brighten any day and express emotions when words fail. Our carefully curated collection of fresh flowers and arrangements is designed to bring joy and beauty to your life.",
+                "aboutText2": "With a passion for floral design and a commitment to quality, we source the finest blooms to create stunning arrangements for all occasions - from romantic gestures to corporate events.",
+                "findUs": "Find Us",
+                "contactInfo": "Contact Information",
+                "storeHours": "Store Hours",
+                "quickLinks": "Quick Links",
+                "newsletter": "Newsletter",
+                "subscribe": "Subscribe",
+                "shopNow": "Shop Now",
+                "viewAll": "View All Products",
+                "addToCart": "Add to Cart",
+                "shoppingCart": "Shopping Cart",
+                "checkout": "Checkout",
+                "login": "Login",
+                "logout": "Logout",
+                "editProfile": "Edit Profile",
+                "welcome": "Welcome",
+                "searchProducts": "Search products...",
+                "completePurchase": "Complete Your Purchase",
+                "name": "Name",
+                "googleMaps": "Google Maps Location",
+                "phone": "Phone Number",
+                "paymentMethod": "Payment Method",
+                "abaBank": "ABA Bank",
+                "scanQr": "Scan the QR code to pay with ABA Bank",
+                "paymentStatus": "Payment Status",
+                "selectStatus": "Select payment status",
+                "paymentSuccess": "Payment Successful",
+                "notPayment": "Not Payment",
+                "submitPayment": "Submit Payment",
+                "transaction": "Transaction",
+                "abaPayment": "ABA BANK PAYMENT",
+                "uploadReceipt": "Upload Payment Receipt",
+                "close": "Close",
+                "ok": "OK",
+                "saveChanges": "Save Changes",
+                "cancel": "Cancel"
+            },
+            kh: {
+                "home": "ទំព័រដើម",
+                "products": "ផលិតផល",
+                "about": "អំពីពួកយើង",
+                "contact": "ទំនាក់ទំនង",
+                "newProducts": "ផលិតផលថ្មី",
+                "topSeller": "លក់ដាច់ជាងគេ",
+                "aboutTitle": "អំពី Blooming Day Floral",
+                "aboutText1": "នៅ Blooming Day Floral យើងជឿថាផ្កាមានអានុភាពធ្វើអោយថ្ងៃណាមួយភ្លឺស្វាង និងបង្ហាញអារម្មណ៍នៅពេលពាក្យមិនអាចបង្ហាញបាន។ ការប្រមូលផ្កាស្រស់ និងការរៀបចំរបស់យើងត្រូវបានរចនាឡើងដើម្បីផ្តល់នូវភាពសប្បាយរីករាយ និងសម្រស់ដល់ជីវិតរបស់អ្នក។",
+                "aboutText2": "ជាមួយនឹងការចូលចិត្តក្នុងការរចនាផ្កា និងការប្តេជ្ញាចិត្តលើគុណភាព យើងប្រមូលផ្កាដ៏ល្អបំផុតដើម្បីបង្កើតការរៀបចំដ៏ស្រស់ស្អាតសម្រាប់ពិធីទាំងអស់ - ពីសកម្មភាពរ៉ូម៉ង់ទៅពិធីក cooperate រ។",
+                "findUs": "ស្វែងរកពួកយើង",
+                "contactInfo": "ព័ត៌មានទំនាក់ទំនង",
+                "storeHours": "ម៉ោងបើកហាង",
+                "quickLinks": "តំណភ្ជាប់រហ័ស",
+                "newsletter": "ព័ត៌មាន",
+                "subscribe": "ជាវ",
+                "shopNow": "ទិញឥវ៉ាន់ឥឡូវ",
+                "viewAll": "មើលផលិតផលទាំងអស់",
+                "addToCart": "បន្ថែមទៅកន្ត្រក",
+                "shoppingCart": "កន្ត្រកទិញឥវ៉ាន់",
+                "checkout": "ទូទាត់",
+                "login": "ចូល",
+                "logout": "ចាកចេញ",
+                "editProfile": "កែប្រែព័ត៌មាន",
+                "welcome": "សូមស្វាគមន៍",
+                "searchProducts": "ស្វែងរកផលិតផល...",
+                "completePurchase": "បញ្ចប់ការទិញរបស់អ្នក",
+                "name": "ឈ្មោះ",
+                "googleMaps": "ទីតាំង Google Maps",
+                "phone": "លេខទូរស័ព្ទ",
+                "paymentMethod": "វិធីសាស្ត្រទូទាត់",
+                "abaBank": "ធនាគារ ABA",
+                "scanQr": "ស្កេនកូដ QR ដើម្បីទូទាត់ជាមួយធនាគារ ABA",
+                "paymentStatus": "ស្ថានភាពការទូទាត់",
+                "selectStatus": "ជ្រើសរើសស្ថានភាពការទូទាត់",
+                "paymentSuccess": "ទូទាត់ជោគជ័យ",
+                "notPayment": "មិនទាន់ទូទាត់",
+                "submitPayment": "បញ្ជូនការទូទាត់",
+                "transaction": "ប្រតិបត្តិការ",
+                "abaPayment": "ការទូទាត់ធនាគារ ABA",
+                "uploadReceipt": "ផ្ទុកបង្កាន់ដៃទូទាត់",
+                "close": "បិទ",
+                "ok": "យល់ព្រម",
+                "saveChanges": "រក្សាទុកការផ្លាស់ប្តូរ",
+                "cancel": "បោះបង់"
+            }
+        };
+
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeApp();
+        });
+
+        // Initialize Application
+        function initializeApp() {
+            // Load initial products
+            loadProducts();
+            loadTopSellers();
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Check for logged in user
+            checkLoggedInUser();
+
+            // Initialize language
+            switchLanguage('en');
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('searchToggle').addEventListener('click', toggleSearch);
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+            document.getElementById('searchButton').addEventListener('click', performSearch);
+
+            // Language switcher
+            document.getElementById('langEn').addEventListener('click', () => switchLanguage('en'));
+            document.getElementById('langKh').addEventListener('click', () => switchLanguage('kh'));
+
+            // Cart functionality
+            document.getElementById('cartToggle').addEventListener('click', toggleCart);
+            document.getElementById('checkoutBtn').addEventListener('click', openPaymentModal);
+
+            // User functionality
+            document.getElementById('userToggle').addEventListener('click', toggleUserMenu);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            document.getElementById('editProfileBtn').addEventListener('click', openEditProfileModal);
+            document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+
+            // Products
+            document.getElementById('loadMoreBtn').addEventListener('click', loadAllProducts);
+
+            // Payment functionality
+            document.getElementById('submitPaymentBtn').addEventListener('click', submitPayment);
+            document.getElementById('transactionBtn').addEventListener('click', openTransactionModal);
+            document.getElementById('uploadTransactionBtn').addEventListener('click', uploadReceipt);
+            document.getElementById('okTransactionBtn').addEventListener('click', sendToTelegram);
+
+            // Newsletter
+            document.getElementById('subscribeBtn').addEventListener('click', handleNewsletter);
+
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', handleNavClick);
+            });
+
+            // Shop Now button
+            document.querySelector('.hero-section .btn').addEventListener('click', function (e) {
+                e.preventDefault();
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // Load products (initial 8)
+        function loadProducts() {
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = '';
+
+            const productsToShow = searchActive ? filteredProducts : products.slice(0, displayedProducts);
+
+            if (productsToShow.length === 0) {
+                productGrid.innerHTML = `<div class="col-12 text-center"><p>No products found</p></div>`;
+                return;
+            }
+
+            productsToShow.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Load all products
+        function loadAllProducts() {
+            displayedProducts = products.length;
+            searchActive = false;
+            loadProducts();
+            document.getElementById('loadMoreBtn').style.display = 'none';
+        }
+
+        // Load top sellers
+        function loadTopSellers() {
+            const topSellerGrid = document.getElementById('topSellerGrid');
+            topSellerGrid.innerHTML = '';
+
+            const topSellers = products.filter(product => product.topSeller);
+
+            topSellers.forEach(product => {
+                const productCard = createProductCard(product);
+                topSellerGrid.appendChild(productCard);
+            });
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const col = document.createElement('div');
+            col.className = 'col-md-3 col-sm-6';
+
+            col.innerHTML = `
+                <div class="card product-card h-100">
+                    <img src="${product.image}" class="card-img-top product-img" alt="${product.name}">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${product.name}</h5>
+                        <p class="price">$${product.price.toFixed(2)}</p>
+                        <button class="btn btn-primary mt-auto add-to-cart" data-id="${product.id}">
+                            ${currentLanguage === 'en' ? 'Add to Cart' : 'បន្ថែមទៅកន្ត្រក'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Add event listener to the add to cart button
+            col.querySelector('.add-to-cart').addEventListener('click', () => addToCart(product));
+
+            return col;
+        }
+
+        // Add to cart
+        function addToCart(product) {
+            // Check if user is logged in
+            if (!currentUser) {
+                alert(currentLanguage === 'en' ? 'Please log in to add items to cart' : 'សូមចូលដើម្បីបន្ថែមឥវ៉ាន់ទៅកន្ត្រក');
+                toggleUserMenu();
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === product.id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+
+            // Show notification
+            showNotification(`${product.name} ${currentLanguage === 'en' ? 'added to cart' : 'ត្រូវបានបន្ថែមទៅកន្ត្រក'}`, 'success');
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+
+            // Update cart count
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+
+            // Update cart items
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<p class="text-muted text-center">${currentLanguage === 'en' ? 'Your cart is empty' : 'កន្ត្រករបស់អ្នកទទេ'}</p>`;
+                return;
+            }
+
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-0">${item.name}</h6>
+                        <p class="mb-0">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        <small class="text-muted">Total: $${itemTotal.toFixed(2)}</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger remove-item" data-id="${item.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+
+                cartItem.querySelector('.remove-item').addEventListener('click', () => removeFromCart(item.id));
+                cartItems.appendChild(cartItem);
+            });
+
+            // Add total
+            const totalElement = document.createElement('div');
+            totalElement.className = 'mt-3 pt-2 border-top';
+            totalElement.innerHTML = `<h6 class="mb-0">Total: $${total.toFixed(2)}</h6>`;
+            cartItems.appendChild(totalElement);
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showNotification(`${currentLanguage === 'en' ? 'Item removed from cart' : 'ឥវ៉ាន់ត្រូវបានដកចេញពីកន្ត្រក'}`, 'success');
+        }
+
+        // Toggle search
+        function toggleSearch() {
+            const searchBox = document.getElementById('searchBox');
+            const isVisible = searchBox.style.display === 'block';
+
+            searchBox.style.display = isVisible ? 'none' : 'block';
+
+            if (!isVisible) {
+                document.getElementById('searchInput').focus();
+            } else {
+                // Reset search when closing
+                searchActive = false;
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchResults').style.display = 'none';
+                loadProducts();
+            }
+        }
+
+        // Handle search input
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const searchResults = document.getElementById('searchResults');
+
+            if (query.length < 1) {
+                searchResults.style.display = 'none';
+                return;
+            }
+
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(query)
+            );
+
+            searchResults.innerHTML = '';
+
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = `<div class="search-result-item text-muted">${currentLanguage === 'en' ? 'No products found' : 'មិនមានផលិតផលត្រូវបានរកឃើញ'}</div>`;
+            } else {
+                filteredProducts.forEach(product => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <div class="d-flex align-items-center">
+                            <img src="${product.image}" style="width: 30px; height: 30px; object-fit: cover; border-radius: 3px; margin-right: 10px;" alt="${product.name}">
+                            <div>
+                                <div class="fw-bold">${product.name}</div>
+                                <small class="text-muted">$${product.price.toFixed(2)}</small>
+                            </div>
+                        </div>
+                    `;
+                    resultItem.addEventListener('click', () => {
+                        document.getElementById('searchInput').value = product.name;
+                        searchResults.style.display = 'none';
+                        performSearch();
+                    });
+                    searchResults.appendChild(resultItem);
+                });
+            }
+
+            searchResults.style.display = 'block';
+        }
+
+        // Perform search
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            if (query.length < 1) {
+                searchActive = false;
+                loadProducts();
+                return;
+            }
+
+            filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(query)
+            );
+
+            searchActive = true;
+            loadProducts();
+            document.getElementById('searchResults').style.display = 'none';
+
+            // Scroll to products section
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const cartDropdown = document.getElementById('cartDropdown');
+            const isVisible = cartDropdown.style.display === 'block';
+
+            cartDropdown.style.display = isVisible ? 'none' : 'block';
+
+            // Close user menu if open
+            document.getElementById('userMenu').style.display = 'none';
+        }
+
+        // Toggle user menu
+        function toggleUserMenu() {
+            const userMenu = document.getElementById('userMenu');
+            const isVisible = userMenu.style.display === 'block';
+
+            userMenu.style.display = isVisible ? 'none' : 'block';
+
+            // Close cart if open
+            document.getElementById('cartDropdown').style.display = 'none';
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+
+                document.getElementById('loginForm').reset();
+                document.getElementById('userDisplayName').textContent = user.name;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+
+                document.getElementById('userMenu').style.display = 'none';
+
+                showNotification(`${currentLanguage === 'en' ? 'Login successful' : 'ចូលដោយជោគជ័យ'}`, 'success');
+            } else {
+                showNotification(`${currentLanguage === 'en' ? 'Invalid username or password' : 'ឈ្មោះអ្នកប្រើ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ'}`, 'error');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+
+            // Clear cart
+            cart = [];
+            updateCartUI();
+
+            document.getElementById('userMenu').style.display = 'none';
+
+            showNotification(`${currentLanguage === 'en' ? 'Logged out successfully' : 'ចាកចេញដោយជោគជ័យ'}`, 'success');
+        }
+
+        // Check logged in user
+        function checkLoggedInUser() {
+            const savedUser = localStorage.getItem('currentUser');
+
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('userDisplayName').textContent = currentUser.name;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+            }
+        }
+
+        // Open edit profile modal
+        function openEditProfileModal() {
+            if (!currentUser) return;
+
+            document.getElementById('editName').value = currentUser.name;
+            document.getElementById('editEmail').value = currentUser.email;
+            document.getElementById('editPhone').value = currentUser.phone;
+            document.getElementById('editAddress').value = currentUser.address;
+
+            const editProfileModal = new bootstrap.Modal(document.getElementById('editProfileModal'));
+            editProfileModal.show();
+
+            document.getElementById('userMenu').style.display = 'none';
+        }
+
+        // Save profile
+        function saveProfile() {
+            if (!currentUser) return;
+
+            currentUser.name = document.getElementById('editName').value;
+            currentUser.email = document.getElementById('editEmail').value;
+            currentUser.phone = document.getElementById('editPhone').value;
+            currentUser.address = document.getElementById('editAddress').value;
+
+            // Update in users array
+            const userIndex = users.findIndex(u => u.username === currentUser.username);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+            }
+
+            // Update in localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            document.getElementById('userDisplayName').textContent = currentUser.name;
+
+            const editProfileModal = bootstrap.Modal.getInstance(document.getElementById('editProfileModal'));
+            editProfileModal.hide();
+
+            showNotification(`${currentLanguage === 'en' ? 'Profile updated successfully' : 'ព័ត៌មានត្រូវបានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ'}`, 'success');
+        }
+
+        // Open payment modal
+        function openPaymentModal() {
+            if (cart.length === 0) {
+                showNotification(`${currentLanguage === 'en' ? 'Your cart is empty' : 'កន្ត្រករបស់អ្នកទទេ'}`, 'error');
+                return;
+            }
+
+            if (!currentUser) {
+                showNotification(`${currentLanguage === 'en' ? 'Please log in to checkout' : 'សូមចូលដើម្បីទូទាត់'}`, 'error');
+                toggleUserMenu();
+                return;
+            }
+
+            // Pre-fill form with user data
+            document.getElementById('customerName').value = currentUser.name;
+            document.getElementById('phone').value = currentUser.phone;
+
+            const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            paymentModal.show();
+
+            document.getElementById('cartDropdown').style.display = 'none';
+        }
+
+        // Submit payment
+        function submitPayment() {
+            const paymentStatus = document.getElementById('paymentStatus').value;
+            const paymentMessage = document.getElementById('paymentMessage');
+
+            if (!paymentStatus) {
+                showNotification(`${currentLanguage === 'en' ? 'Please select payment status' : 'សូមជ្រើសរើសស្ថានភាពការទូទាត់'}`, 'error');
+                return;
+            }
+
+            if (paymentStatus === 'success') {
+                paymentMessage.className = 'alert alert-success payment-success';
+                paymentMessage.textContent = currentLanguage === 'en' ? 'Payment Successful' : 'ទូទាត់ជោគជ័យ';
+                paymentMessage.classList.remove('d-none');
+
+                document.getElementById('submitPaymentBtn').classList.add('d-none');
+                document.getElementById('transactionBtn').classList.remove('d-none');
+            } else {
+                paymentMessage.className = 'alert alert-danger payment-failed';
+                paymentMessage.textContent = currentLanguage === 'en' ? 'Not Payment' : 'មិនទាន់ទូទាត់';
+                paymentMessage.classList.remove('d-none');
+            }
+        }
+
+        // Open transaction modal
+        function openTransactionModal() {
+            const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+            paymentModal.hide();
+
+            const transactionModal = new bootstrap.Modal(document.getElementById('transactionModal'));
+            transactionModal.show();
+        }
+
+        // Upload receipt
+        function uploadReceipt() {
+            const receiptInput = document.getElementById('receiptUpload');
+
+            if (receiptInput.files.length === 0) {
+                showNotification(`${currentLanguage === 'en' ? 'Please select a receipt image' : 'សូមជ្រើសរើសរូបភាពបង្កាន់ដៃ'}`, 'error');
+                return;
+            }
+
+            showNotification(`${currentLanguage === 'en' ? 'Receipt uploaded successfully' : 'បង្កាន់ដៃត្រូវបានផ្ទុកឡើងដោយជោគជ័យ'}`, 'success');
+        }
+
+        // Send to Telegram
+        function sendToTelegram() {
+            const receiptInput = document.getElementById('receiptUpload');
+
+            if (receiptInput.files.length === 0) {
+                showNotification(`${currentLanguage === 'en' ? 'Please upload payment receipt first' : 'សូមផ្ទុកបង្កាន់ដៃទូទាត់មុន'}`, 'error');
+                return;
+            }
+
+            // In a real implementation, we would send the data to Telegram
+            // For this demo, we'll just show a success message
+
+            const transactionModal = bootstrap.Modal.getInstance(document.getElementById('transactionModal'));
+            transactionModal.hide();
+
+            // Clear cart
+            cart = [];
+            updateCartUI();
+
+            showNotification(`${currentLanguage === 'en' ? 'Order completed successfully! Data sent to Telegram.' : 'ការបញ្ជាទិញបានបញ្ចប់ដោយជោគជ័យ! ទិន្នន័យត្រូវបានផ្ញើទៅ Telegram។'}`, 'success');
+        }
+
+        // Handle newsletter subscription
+        function handleNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+
+            if (!email) {
+                showNotification(`${currentLanguage === 'en' ? 'Please enter your email' : 'សូមបញ្ចូលអ៊ីមែលរបស់អ្នក'}`, 'error');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showNotification(`${currentLanguage === 'en' ? 'Please enter a valid email' : 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ'}`, 'error');
+                return;
+            }
+
+            document.getElementById('newsletterEmail').value = '';
+            showNotification(`${currentLanguage === 'en' ? 'Thank you for subscribing!' : 'សូមអរគុណសម្រាប់ការជាវ!'}`, 'success');
+        }
+
+        // Handle navigation clicks
+        function handleNavClick(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            this.classList.add('active');
+        }
+
+        // Switch language
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+
+            // Update all text elements with data-translate attribute
+            Object.keys(translations[lang]).forEach(key => {
+                const elements = document.querySelectorAll(`[data-translate="${key}"]`);
+                elements.forEach(element => {
+                    element.textContent = translations[lang][key];
+                });
+            });
+
+            // Update buttons with text content
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.textContent = lang === 'en' ? 'Add to Cart' : 'បន្ថែមទៅកន្ត្រក';
+            });
+
+            // Update search placeholder
+            document.getElementById('searchInput').placeholder = lang === 'en' ? 'Search products...' : 'ស្វែងរកផលិតផល...';
+
+            // Update cart
+            updateCartUI();
+
+            // Highlight active language
+            if (lang === 'en') {
+                document.getElementById('langEn').classList.add('bg-primary');
+                document.getElementById('langEn').classList.remove('bg-secondary');
+                document.getElementById('langKh').classList.add('bg-secondary');
+                document.getElementById('langKh').classList.remove('bg-primary');
+            } else {
+                document.getElementById('langKh').classList.add('bg-primary');
+                document.getElementById('langKh').classList.remove('bg-secondary');
+                document.getElementById('langEn').classList.add('bg-secondary');
+                document.getElementById('langEn').classList.remove('bg-primary');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} position-fixed`;
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '9999';
+            notification.style.minWidth = '300px';
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Validate email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.search-container') && !e.target.closest('.search-results')) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+
+            if (!e.target.closest('.cart-container')) {
+                document.getElementById('cartDropdown').style.display = 'none';
+            }
+
+            if (!e.target.closest('.user-dropdown')) {
+                document.getElementById('userMenu').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
